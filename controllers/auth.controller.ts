@@ -54,7 +54,7 @@ export const signup = catchAsync(
     });
 
     const church = await Church.create({
-      name: churchName?.toUpperCase(),
+      name: xss(churchName?.toUpperCase()),
       members: [user._id],
       adminId: user._id,
     });

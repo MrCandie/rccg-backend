@@ -4,6 +4,7 @@ import AppError from "../utils/app-error";
 import catchAsync from "../utils/catch-async";
 import validator from "validator";
 import { hashPin } from "../utils/hash-password";
+import xss from "xss";
 
 export const addMemberToChurch = catchAsync(async (req: any, res, next) => {
   const { fullName, email, phone, category, password } = req.body;
@@ -46,10 +47,10 @@ export const addMemberToChurch = catchAsync(async (req: any, res, next) => {
 
   const hashedPassword = await hashPin(password);
   const member = await User.create({
-    fullName,
+    fullName: xss(fullName),
     email,
-    phone,
-    category,
+    phone: phone ? xss(phone) : "",
+    category: category ? xss(category) : "",
     password: hashedPassword,
     role: "member",
     churchId: church._id,

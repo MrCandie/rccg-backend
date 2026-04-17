@@ -20,7 +20,7 @@ console.log("🔥 APP FILE IS RUNNING");
 
 const allowedOrigins: string[] = [
   "http://localhost:5173",
-  "https://geofly-frontend-dun.vercel.app",
+  "https://rccg-frontend-tawny.vercel.app",
 ];
 
 app.use(
@@ -58,7 +58,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 app.get("/", (req: Request, res: Response) => {
-  res.send("<h1>WELCOME TO GOLAFLY</h1>");
+  res.send("<h1>WELCOME TO RCCG</h1>");
 });
 
 app.use((req: Request, res: Response, next: NextFunction) => {
